@@ -46,7 +46,6 @@ export default function DayView() {
       .catch(console.error);
   }, []);
 
-  // Fetch day data
   useEffect(() => {
     if (!date) return;
 
@@ -111,7 +110,6 @@ export default function DayView() {
 
   return (
     <div className="min-h-screen bg-white text-stone-900">
-      {/* Header */}
       <header className="border-b border-stone-200 bg-white sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
@@ -162,9 +160,7 @@ export default function DayView() {
         </div>
       </header>
 
-      {/* Main content */}
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
-        {/* Stats cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card className="border-stone-200">
             <CardContent className="p-4">
@@ -229,7 +225,6 @@ export default function DayView() {
           </Card>
         </div>
 
-        {/* Main charts grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Timeline - full width on mobile, 2 cols on large */}
           <Card className="lg:col-span-2 border-stone-200">
@@ -258,7 +253,6 @@ export default function DayView() {
           </Card>
         </div>
 
-        {/* Keystroke chart */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Keystroke Activity</CardTitle>

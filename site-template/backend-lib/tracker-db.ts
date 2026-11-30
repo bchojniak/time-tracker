@@ -35,7 +35,6 @@ async function withDB<T>(
   }
 }
 
-// Type definitions for tracker data
 
 export interface WindowEvent {
   timestamp: string;
@@ -74,7 +73,6 @@ export interface DailySummary {
   category_durations?: Record<string, number>;
 }
 
-// Helpers
 
 /**
  * Convert a DuckDB date value to a YYYY-MM-DD string.
@@ -86,7 +84,6 @@ function toDateString(value: unknown): string {
   return String(value);
 }
 
-// Query functions
 
 /**
  * Get all available dates that have data.
@@ -132,7 +129,6 @@ function formatDateLabel(dateStr: string): string {
  */
 export async function getDayData(logicalDate: string): Promise<DayData> {
   return withDB(async (conn) => {
-    // Get window events
     const windowResult = await conn.run(
       `
       SELECT timestamp, app_name, window_title, browser_url
@@ -151,7 +147,6 @@ export async function getDayData(logicalDate: string): Promise<DayData> {
       browser_url: row[3] ? String(row[3]) : null,
     }));
 
-    // Get key events
     const keyResult = await conn.run(
       `
       SELECT timestamp, key_count

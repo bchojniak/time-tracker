@@ -2,7 +2,6 @@
  * Shared types and helpers for tracker components.
  */
 
-// ---- Types ----
 
 export interface WindowEvent {
   timestamp: string;
@@ -40,7 +39,6 @@ export interface DailySummary {
   unique_apps: number;
 }
 
-// ---- Helpers ----
 
 /**
  * Format a duration in seconds to a human-readable string (e.g. "2h 15m").

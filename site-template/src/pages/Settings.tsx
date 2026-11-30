@@ -30,7 +30,6 @@ export default function Settings() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  // Local state for editing
   const [mappings, setMappings] = useState<CategoryRule[]>([]);
   const [hackingCategories, setHackingCategories] = useState<string>("");
 
@@ -111,7 +110,6 @@ export default function Settings() {
 
   return (
     <div className="min-h-screen bg-white text-stone-900">
-      {/* Header */}
       <header className="border-b border-stone-200 bg-white sticky top-0 z-50">
         <div className="max-w-3xl mx-auto px-6 py-4">
           <div className="flex items-center gap-4">
@@ -130,7 +128,6 @@ export default function Settings() {
         </div>
       </header>
 
-      {/* Main content */}
       <main className="max-w-3xl mx-auto px-6 py-8 space-y-8">
         {message && (
           <div
@@ -145,7 +142,6 @@ export default function Settings() {
           </div>
         )}
 
-        {/* Category Mappings */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Category Mappings</CardTitle>
@@ -202,7 +198,6 @@ export default function Settings() {
           </CardContent>
         </Card>
 
-        {/* Hacking Categories */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Focus Categories</CardTitle>
@@ -221,7 +216,6 @@ export default function Settings() {
           </CardContent>
         </Card>
 
-        {/* Tracker Info */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Tracker Information</CardTitle>
@@ -254,7 +248,6 @@ export default function Settings() {
           </CardContent>
         </Card>
 
-        {/* Save button */}
         <div className="flex justify-end">
           <Button
             onClick={handleSave}

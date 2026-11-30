@@ -8,7 +8,6 @@ import random
 from datetime import datetime, date, timedelta
 from pathlib import Path
 
-# Add the new directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from tracker.config import load_config
@@ -51,10 +50,8 @@ def seed_data(days: int = 7):
         
         event_count = 0
         while current_time < end_time:
-            # Pick a random app
             app_name, window_title = random.choice(APPS)
             
-            # Some variation in browser URLs
             browser_url = None
             if app_name in ("Google Chrome", "Safari"):
                 browser_url = window_title
@@ -79,13 +76,10 @@ def seed_data(days: int = 7):
             # Some time slots have more keystrokes (work hours)
             hour = current_time.hour
             if 9 <= hour <= 12 or 14 <= hour <= 18:
-                # High activity period
                 count = random.randint(20, 80)
             elif 7 <= hour <= 9 or 12 <= hour <= 14:
-                # Medium activity
                 count = random.randint(5, 30)
             else:
-                # Low activity or breaks
                 count = random.randint(0, 15)
             
             if count > 0:
@@ -96,10 +90,8 @@ def seed_data(days: int = 7):
                 )
                 key_count += count
             
-            # 9 second intervals
             current_time += timedelta(seconds=9)
         
-        # Add a few notes
         note_time = datetime.combine(logical_date, datetime.min.time().replace(hour=10, minute=30))
         storage.insert_note(
             timestamp=note_time,
@@ -114,7 +106,6 @@ def seed_data(days: int = 7):
             logical_date=logical_date,
         )
         
-        # Add blog entry
         storage.save_blog(
             logical_date=logical_date,
             content=f"Day {day_offset + 1} of working on the ulogme rewrite. Made good progress on the tracker daemon and frontend components."

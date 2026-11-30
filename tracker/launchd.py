@@ -66,7 +66,6 @@ def get_plist_path() -> Path:
 
 def find_uv_path() -> str:
     """Find the path to the uv executable."""
-    # Try common locations
     candidates = [
         Path.home() / ".local" / "bin" / "uv",
         Path.home() / ".cargo" / "bin" / "uv",
@@ -78,7 +77,6 @@ def find_uv_path() -> str:
         if candidate.exists():
             return str(candidate)
     
-    # Try to find it in PATH
     try:
         result = subprocess.run(
             ["which", "uv"],
@@ -97,7 +95,6 @@ def find_uv_path() -> str:
 
 def get_project_path() -> Path:
     """Get the path to the ulogme project directory."""
-    # The tracker module is in new/tracker/, so project is new/
     return Path(__file__).parent.parent.resolve()
 
 
@@ -146,23 +143,19 @@ def install(config: Config | None = None) -> None:
     if config is None:
         config = load_config()
     
-    # Ensure data directory exists
     config.absolute_db_path.parent.mkdir(parents=True, exist_ok=True)
     
-    # Generate plist
     try:
         plist_content = generate_plist(config)
     except FileNotFoundError as e:
         logger.error("Error: %s", e)
         sys.exit(1)
     
-    # Ensure LaunchAgents directory exists
     launch_agents_dir = get_launch_agents_dir()
     launch_agents_dir.mkdir(parents=True, exist_ok=True)
     
     plist_path = get_plist_path()
     
-    # Unload if already loaded
     if is_loaded():
         logger.info("Unloading existing service...")
         subprocess.run(
@@ -170,11 +163,9 @@ def install(config: Config | None = None) -> None:
             capture_output=True,
         )
     
-    # Write plist file
     plist_path.write_text(plist_content)
     logger.info("Wrote plist to: %s", plist_path)
 
-    # Load the service
     result = subprocess.run(
         ["launchctl", "load", str(plist_path)],
         capture_output=True,
@@ -204,7 +195,6 @@ def uninstall() -> None:
         logger.info("ulogme is not installed as a launchd service")
         return
 
-    # Unload the service
     if is_loaded():
         logger.info("Unloading service...")
         result = subprocess.run(
@@ -216,7 +206,6 @@ def uninstall() -> None:
         if result.returncode != 0:
             logger.warning("Error unloading service: %s", result.stderr)
 
-    # Remove plist file
     plist_path.unlink()
     logger.info("ulogme launchd service uninstalled")
 
@@ -235,7 +224,6 @@ def status() -> None:
     if is_loaded():
         logger.info("Status: loaded and running")
 
-        # Get more info
         result = subprocess.run(
             ["launchctl", "list", PLIST_LABEL],
             capture_output=True,

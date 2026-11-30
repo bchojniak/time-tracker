@@ -164,31 +164,25 @@ class WindowTracker:
         if self.current_app is None:
             return
         
-        # Get window title
         window_title = self.get_current_window_name()
         window_title = remove_non_ascii(window_title)
         
-        # Get browser URL if applicable
         browser_url: str | None = None
         if self.current_app in self.config.browsers:
             browser_url = self.get_browser_url(self.current_app)
-            # For browsers, use URL as window title if enabled
             if self.config.browser_tabs and browser_url:
                 window_title = remove_non_ascii(browser_url)
         
-        # Build the name to log
         if window_title:
             name_to_log = f"{self.current_app} :: {window_title}"
         else:
             name_to_log = self.current_app
         
-        # Only log if changed
         if name_to_log == self.last_logged:
             return
         
         self.last_logged = name_to_log
         
-        # Calculate logical date and save
         now = datetime.now()
         logical_date = rewind_to_logical_day(
             int(now.timestamp()),
@@ -249,7 +243,6 @@ def setup_window_tracking(tracker: WindowTracker) -> WindowObserver:
     observer = WindowObserver.alloc().init()
     observer.tracker = tracker
     
-    # Subscribe to application activation
     notification_center.addObserver_selector_name_object_(
         observer,
         "applicationActivated:",
@@ -257,7 +250,6 @@ def setup_window_tracking(tracker: WindowTracker) -> WindowObserver:
         None,
     )
     
-    # Subscribe to screen sleep (lock)
     notification_center.addObserver_selector_name_object_(
         observer,
         "screenDidSleep:",
@@ -265,7 +257,6 @@ def setup_window_tracking(tracker: WindowTracker) -> WindowObserver:
         None,
     )
     
-    # Get initial active app
     running_app = workspace.frontmostApplication()
     if running_app is not None:
         tracker.set_active_app(running_app.localizedName())

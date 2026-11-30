@@ -78,7 +78,6 @@ export function HackingStreak({ days }: Props) {
         ))}
       </div>
 
-      {/* Legend */}
       <div className="flex items-center justify-end gap-2 text-xs text-stone-400">
         <span>Less</span>
         <div className="flex gap-1">

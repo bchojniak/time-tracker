@@ -58,7 +58,6 @@ export default function Overview() {
 
   return (
     <div className="min-h-screen bg-white text-stone-900">
-      {/* Header */}
       <header className="border-b border-stone-200 bg-white sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
@@ -83,9 +82,7 @@ export default function Overview() {
         </div>
       </header>
 
-      {/* Main content */}
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
-        {/* Stats cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card className="border-stone-200">
             <CardContent className="p-6">
@@ -134,7 +131,6 @@ export default function Overview() {
           </Card>
         </div>
 
-        {/* Hacking streak */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Activity Heatmap</CardTitle>
@@ -147,7 +143,6 @@ export default function Overview() {
           </CardContent>
         </Card>
 
-        {/* Overview chart */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Daily Activity</CardTitle>
@@ -160,7 +155,6 @@ export default function Overview() {
           </CardContent>
         </Card>
 
-        {/* Day list */}
         <Card className="border-stone-200">
           <CardHeader>
             <CardTitle className="text-stone-900">Recent Days</CardTitle>

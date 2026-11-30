@@ -30,12 +30,10 @@ def get_connection(config: Config) -> duckdb.DuckDBPyConnection:
     """
     db_path = config.absolute_db_path
     
-    # Ensure the directory exists
     db_path.parent.mkdir(parents=True, exist_ok=True)
     
     conn = duckdb.connect(str(db_path))
     
-    # Initialize schema if needed
     _ensure_schema(conn)
     
     return conn
@@ -44,7 +42,6 @@ def get_connection(config: Config) -> duckdb.DuckDBPyConnection:
 def _ensure_schema(conn: duckdb.DuckDBPyConnection) -> None:
     """Ensure the database schema exists and is up to date."""
     
-    # Check if we need to create tables
     tables = conn.execute(
         "SELECT table_name FROM information_schema.tables WHERE table_schema = 'main'"
     ).fetchall()
@@ -98,7 +95,6 @@ def _ensure_schema(conn: duckdb.DuckDBPyConnection) -> None:
                 value JSON
             )
         """)
-        # Initialize with default settings
         conn.execute("""
             INSERT INTO settings (key, value) VALUES 
             ('schema_version', ?::JSON)
@@ -143,7 +139,6 @@ class Storage:
         """Close any resources (no-op now, connections are closed after each operation)."""
         pass
     
-    # Window events
     
     def insert_window_event(
         self,
@@ -208,7 +203,6 @@ class Storage:
             "browser_url": result[3],
         }
     
-    # Key events
     
     def insert_key_event(
         self,
@@ -303,7 +297,6 @@ class Storage:
         
         return result[0] if result else None
     
-    # Settings
     
     def get_setting(self, key: str) -> Any:
         """Get a setting value."""
@@ -328,7 +321,6 @@ class Storage:
             [key, json.dumps(value)],
         )
     
-    # Aggregation queries
     
     def get_available_dates(self) -> list[date]:
         """Get all dates that have data."""
@@ -348,7 +340,6 @@ class Storage:
     
     def get_daily_summary(self, logical_date: date) -> dict[str, Any]:
         """Get a summary of activity for a specific date."""
-        # Get total keystrokes
         key_result = self._query_one(
             """
             SELECT COALESCE(SUM(key_count), 0) as total_keys,
@@ -359,7 +350,6 @@ class Storage:
             [logical_date],
         )
         
-        # Get app usage
         app_result = self._query(
             """
             SELECT app_name, COUNT(*) as event_count

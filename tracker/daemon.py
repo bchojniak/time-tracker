@@ -69,7 +69,6 @@ class Daemon:
         """Start the daemon and run the event loop."""
         self._running = True
         
-        # Set up signal handlers
         signal.signal(signal.SIGINT, self._signal_handler)
         signal.signal(signal.SIGTERM, self._signal_handler)
         
@@ -81,16 +80,13 @@ class Daemon:
         self._delegate = DaemonDelegate.alloc().init()
         app.setDelegate_(self._delegate)
         
-        # Purge old data if retention is configured
         if self.config.data_retention_days > 0:
             purged = self.storage.purge_old_data(self.config.data_retention_days)
             if purged:
                 logger.info("Purged %d old records (retention: %d days)", purged, self.config.data_retention_days)
 
-        # Set up window tracking
         self._observer = setup_window_tracking(self.tracker)
         
-        # Set up keystroke monitoring if enabled
         if self.config.keystrokes:
             self._key_monitor = setup_keystroke_monitoring(self.counter)
         
@@ -119,17 +115,13 @@ class Daemon:
         self._running = False
         logger.info("Stopping ulogme daemon...")
         
-        # Clean up keystroke monitoring
         if self.config.keystrokes:
             remove_keystroke_monitoring(self.counter)
         
-        # Flush any remaining keystrokes
         self.counter.poll()
         
-        # Close storage
         self.storage.close()
         
-        # Stop the event loop
         AppHelper.stopEventLoop()
         
         logger.info("ulogme daemon stopped")
@@ -154,7 +146,6 @@ def is_running(config: Config) -> tuple[bool, int | None]:
 
     try:
         pid = int(pid_file.read_text().strip())
-        # Check if process is still running
         os.kill(pid, 0)
         return True, pid
     except (ValueError, ProcessLookupError, PermissionError):
@@ -211,7 +202,6 @@ def run_daemon(config: Config | None = None, verbose: bool = False) -> None:
     if config is None:
         config = load_config()
     
-    # Check if already running
     running, pid = is_running(config)
     if running:
         logger.error("ulogme daemon is already running (PID: %s)", pid)
@@ -252,7 +242,6 @@ def stop_daemon(config: Config | None = None) -> None:
     try:
         os.kill(pid, signal.SIGTERM)
 
-        # Wait for process to stop
         for _ in range(10):
             time.sleep(0.5)
             try:
